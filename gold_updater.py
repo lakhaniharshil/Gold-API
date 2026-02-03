@@ -13,14 +13,19 @@ SHEET_ID = 7838300551204740  # <--- REPLACE THIS WITH YOUR SHEET ID
 COLUMN_ID = 2215738457411460
 
 def get_gold_price():
-    """Fetches the current gold price from Metals.dev"""
+    """Fetches the specific London PM Fix (Yesterday's, if run at 8:30 AM EST)"""
     try:
         url = "https://api.metals.dev/v1/latest"
         params = {"api_key": METALS_API_KEY, "currency": "USD", "unit": "toz"}
         response = requests.get(url, params=params)
-        response.raise_for_status() # Checks for HTTP errors
+        response.raise_for_status()
         data = response.json()
-        return data.get("metals", {}).get("gold")
+        
+        # TARGET SPECIFICALLY THE LONDON PM FIX
+        # This key 'lbma_gold_pm' is the official London PM Fix
+        price = data.get("metals", {}).get("lbma_gold_pm")
+        
+        return price
     except Exception as e:
         print(f"Error fetching gold price: {e}")
         return None

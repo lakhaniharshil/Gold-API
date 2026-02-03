@@ -1,0 +1,23 @@
+name: Daily Gold Price Update
+on:
+  schedule:
+    # 12:30 UTC is roughly 8:30 AM EST (Check your timezone offset)
+    - cron: '30 12 * * *'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.x'
+      - name: Install dependencies
+        run: pip install requests smartsheet-python-sdk
+      - name: Run script
+        run: python gold_updater.py
+        env:
+          METALS_API_KEY: ${{ secrets.METALS_API_KEY }}
+          SMARTSHEET_ACCESS_TOKEN: ${{ secrets.SMARTSHEET_ACCESS_TOKEN }}

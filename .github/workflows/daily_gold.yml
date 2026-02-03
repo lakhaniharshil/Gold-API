@@ -1,0 +1,30 @@
+name: Daily Gold Price Update
+
+on:
+  schedule:
+    # Runs at 13:30 UTC, which is roughly 8:30 AM EST
+    - cron: '30 13 * * *'
+  workflow_dispatch: # This lets you run it manually to test
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install libraries
+        run: pip install requests smartsheet-python-sdk
+
+      - name: Run Gold Updater
+        env:
+          # This maps your GitHub Secrets to the Python script
+          METALS_API_KEY: ${{ secrets.METALS_API_KEY }}
+          SMARTSHEET_TOKEN: ${{ secrets.SMARTSHEET_TOKEN }}
+        run: python gold_updater.py

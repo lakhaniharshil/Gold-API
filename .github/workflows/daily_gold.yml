@@ -3,7 +3,7 @@ name: Daily Gold Price Update
 on:
   schedule:
     # Runs at 13:30 UTC, which is roughly 8:30 AM EST
-    - cron: '30 13 * * *'
+    - cron: '30 9 * * *'
   workflow_dispatch: # This lets you run it manually to test
 
 jobs:
